@@ -1,12 +1,19 @@
 .PHONY: install lint test init-db clean
 
 VENV := .venv
-PIP := $(VENV)/bin/pip
 BIN := $(VENV)/bin
+# Bare `python3` is ambiguous on machines with multiple Python installs; override
+# PYTHON (e.g. `make install PYTHON=python3.13`) to pin a specific interpreter.
+PYTHON ?= python3
 
+# Always rebuild from scratch: re-running `venv` over an existing env can corrupt
+# it (mixed interpreters -> ensurepip failure). `python -m pip` avoids the pip
+# launcher script, which is the part that breaks in a half-built env.
 install:
-	python3 -m venv $(VENV)
-	$(PIP) install -e ".[dev]"
+	rm -rf $(VENV)
+	$(PYTHON) -m venv $(VENV)
+	$(BIN)/python -m pip install --upgrade pip
+	$(BIN)/python -m pip install -e ".[dev]"
 
 lint:
 	$(BIN)/ruff check .
