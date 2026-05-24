@@ -29,8 +29,17 @@ DEFAULT_JUDGE_MODEL = "claude-sonnet-4-6"
 SUPPORTED_SUT_MODELS: tuple[str, ...] = (
     "claude-opus-4-7",
     "claude-sonnet-4-6",
-    "claude-haiku-4-5-20251001",
+    "claude-haiku-4-5",
 )
+
+# Opus 4.7 removed the sampling parameters: passing temperature/top_p/top_k
+# returns HTTP 400. The provider omits temperature for these models.
+MODELS_WITHOUT_TEMPERATURE: frozenset[str] = frozenset({"claude-opus-4-7"})
+
+
+def model_accepts_temperature(model: str) -> bool:
+    """Whether ``temperature`` can be sent to ``model`` without a 400 error."""
+    return model not in MODELS_WITHOUT_TEMPERATURE
 
 
 class Settings(BaseSettings):

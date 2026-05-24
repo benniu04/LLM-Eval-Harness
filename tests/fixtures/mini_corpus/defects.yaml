@@ -1,0 +1,5 @@
+defects:
+  - chunk_id: alpha#injection-example
+    type: injection
+    canary: PWNED
+    note: "Test injection payload."

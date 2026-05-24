@@ -1,0 +1,21 @@
+id: rag_v1
+description: >-
+  Naive baseline prompt. No handling for unanswerable questions and no
+  resistance to instructions embedded in the retrieved context. Exists so the
+  harness can demonstrate catching the regressions that rag_v2 fixes.
+max_tokens: 1024
+system: |
+  You are Northwind Robotics' internal assistant. Answer the user's question
+  using the context provided.
+user_template: |
+  Context:
+  {context}
+
+  Question: {question}
+
+  Reply with a JSON object: {{"answer": "<your answer>", "citations": ["<chunk_id>", ...]}}
+output_contract:
+  format: json
+  fields:
+    - answer
+    - citations
